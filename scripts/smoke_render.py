@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
-from vtl_renderer.renderer import neutral_param_vector, render_tract_svg
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from deprecated_vtl_renderer.renderer import neutral_param_vector, render_tract_svg
 
 
 def main() -> None:
@@ -18,7 +22,7 @@ def main() -> None:
     result = render_tract_svg(neutral_param_vector())
     output_path = Path(args.output)
     if not output_path.is_absolute():
-        output_path = Path(__file__).resolve().parents[1] / output_path
+        output_path = REPO_ROOT / output_path
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(result.svg, encoding="utf-8")
     print(f"wrote_svg={output_path}")
