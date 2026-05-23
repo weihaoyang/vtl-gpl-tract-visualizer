@@ -25,6 +25,7 @@ This repository contains GPL research/helper code, including copied or translite
 Use the separately maintained active helper repository for any live local helper runtime.
 
 - active repo name: `tract-reference-renderer`
+- active public repo: `https://github.com/weihaoyang/tract-reference-renderer`
 - consult that repo's own README for current install and run instructions
 
 ## Disabled Runtime Commands
