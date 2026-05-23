@@ -1,7 +1,8 @@
 """Deprecated archival helper package.
 
 This package intentionally fails closed when imported as a general runtime
-dependency. Use F:\\tract-reference-renderer as the canonical active helper.
+dependency. Use the active helper repository and its README for live runtime
+instructions.
 """
 
 from __future__ import annotations
@@ -24,8 +25,8 @@ def _allow_archival_local_tools() -> bool:
 
 if not _allow_archival_local_tools():
     raise RuntimeError(
-        "Deprecated helper package import blocked: F:\\vtl-gpl-tract-visualizer is archival only. "
-        "Use F:\\tract-reference-renderer as the canonical active helper runtime."
+        "Deprecated helper package import blocked: this repository is archival only. "
+        "Use the active helper repository README for live runtime instructions."
     )
 
 from .renderer import (  # noqa: E402

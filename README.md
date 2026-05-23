@@ -1,6 +1,6 @@
 # vtl-gpl-tract-visualizer (Deprecated)
 
-Deprecated archival copy of the localhost tract reference renderer helper.
+Deprecated archival copy of an older localhost tract reference renderer helper.
 
 ## Scope
 
@@ -8,58 +8,36 @@ This repository contains GPL research/helper code, including copied or translite
 
 ## Status
 
-- Canonical active helper repo: `F:\tract-reference-renderer`
-- This repo is intentionally deprecated
+- This repo is intentionally deprecated and archival-only
 - Runtime entrypoints in this repo are fail-closed and must not be used as the live helper server
+- This repo must not be used as the editable install that powers any active helper runtime
 - Neutral naming in the active helper repo does not reduce or erase GPL/VTL provenance obligations
 
-## What It Does
+## Archival Scope
 
 - preserves an older copy of the helper code for provenance and archival comparison
-- should not be used as the active WebSocket helper server
-- should not be used as the editable install that powers the active helper runtime
-- accepts JSON requests with:
-  - `request_id: string`
-  - `current_tract_params: array[19]`
-  - `target_tract_params?: array[19]`
-  - `render_target?: "current" | "target" | "both"`
-- returns JSON with:
-  - `request_id`
-  - `status: "ok" | "error"`
-  - `current_svg?`
-  - `target_svg?`
-  - `width_px`
-  - `height_px`
-  - `diagnostics?`
-  - `error?`
+- preserves historical GPL lineage context for the helper split
+- does not define the canonical runtime instructions
+- does not provide a supported live WebSocket runtime entrypoint
 
-## Use The Active Helper
+## Active Helper
 
-```powershell
-cd F:\tract-reference-renderer
-py -3 -m pip install -e .
-py -3 -m vtl_renderer
-```
+Use the separately maintained active helper repository for any live local helper runtime.
 
-Optional host/port override in the active helper:
+- active repo name: `tract-reference-renderer`
+- consult that repo's own README for current install and run instructions
 
-```powershell
-$env:TRACT_RENDERER_HOST = "127.0.0.1"
-$env:TRACT_RENDERER_PORT = "8876"
-py -3 -m vtl_renderer
-```
-
-## Deprecated Local Repo Commands
+## Disabled Runtime Commands
 
 Do not use this repo for:
 
 - `py -3 -m pip install -e .`
-- `py -3 -m vtl_renderer`
+- `py -3 -m tract_reference_renderer`
 - `tract-reference-renderer`
 
 These entrypoints are intentionally disabled so this deprecated repo cannot silently become the active runtime source.
 
-## Historical Protocol
+## Historical Protocol Notes
 
 ```json
 {
@@ -69,7 +47,7 @@ These entrypoints are intentionally disabled so this deprecated repo cannot sile
 }
 ```
 
-## Smoke Test
+## Archival Local Check
 
 ```powershell
 cd F:\vtl-gpl-tract-visualizer
@@ -77,6 +55,8 @@ py -3 scripts/smoke_render.py
 ```
 
 `smoke_render.py` is archival and file-local only. It imports `deprecated_vtl_renderer` directly and does not make this repo an approved runtime source.
+
+`smoke_ws_client.py` is a historical diagnostic against an already-running helper endpoint. It is not a canonical startup path and should not be treated as a supported runtime entrypoint for this repo.
 
 ## Provenance And Licensing
 

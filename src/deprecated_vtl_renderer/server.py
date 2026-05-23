@@ -9,14 +9,14 @@ from websockets.asyncio.server import serve
 
 from .renderer import DEFAULT_HEIGHT_PX, DEFAULT_WIDTH_PX, render_svg_pair
 
-HOST = os.environ.get("TRACT_RENDERER_HOST", os.environ.get("VTL_GPL_TRACT_HOST", "127.0.0.1"))
-PORT = int(os.environ.get("TRACT_RENDERER_PORT", os.environ.get("VTL_GPL_TRACT_PORT", "8076")))
+HOST = os.environ.get("TRACT_RENDERER_HOST", "127.0.0.1")
+PORT = int(os.environ.get("TRACT_RENDERER_PORT", "8076"))
 
 
 def deprecation_error() -> str:
     return (
-        "Deprecated helper repo: F:\\vtl-gpl-tract-visualizer is archival only. "
-        "Use F:\\tract-reference-renderer as the canonical active helper runtime."
+        "Deprecated helper repo: this repository is archival only. "
+        "Use the active helper repository README for live runtime instructions."
     )
 
 
